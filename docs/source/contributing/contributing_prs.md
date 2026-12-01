@@ -72,7 +72,7 @@ For repositories with optional dependencies (such as plotting backends in `arviz
 
 ### 2. Configure linters and code formatting
 
-ArviZ enforces code formatting and style checks using [pre-commit](https://pre-commit.com/), [Ruff](https://docs.astral.sh/ruff/) and [pylint](https://pylint.readthedocs.io/en/stable/). 
+ArviZ enforces code formatting and style checks using [pre-commit](https://pre-commit.com/), [Ruff](https://docs.astral.sh/ruff/) and [pylint](https://pylint.readthedocs.io/en/stable/).
 
 Configure the git hooks to run automatically before every commit:
 
