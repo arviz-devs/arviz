@@ -36,7 +36,7 @@ working on the same changes. Let's see what to do when you encounter the followi
 
 ### If an issue ticket exists
 If an issue exists, check the ticket to ensure no one else has started working on it.
-If you are first to start work, comment on the ticket to make it evident to others.
+If you are the first to start work, comment on the ticket to make it evident to others.
 If the comment looks old or abandoned, leave a comment asking if you may start work.
 
 ### If an issue ticket doesn't exist
@@ -47,7 +47,7 @@ Optionally create a pull request and add `[WIP]` in the title to indicate Work i
 In the event of two or more people working on the same issue,
 the general precedence will go to the person who first commented on the issue.
 If there are no comments, it will go to the first person to submit a PR for review.
-Each situation will differ though, and the core contributors will make the best judgment call if needed.
+Each situation will differ, though, and the core contributors will make the best judgment call if needed.
 
 ### If the issue ticket has someone assigned to it
 If the issue is assigned, then precedence goes to the assignee.
@@ -57,22 +57,23 @@ the ticket is open for all again and can be unassigned.
 (dev_summary)=
 ## Development process
 
-ArviZ follows a test-driven and quality-first development workflow across all repositories in the ArviZ-verse.
 The typical development loop involves the following steps:
 
 ### 1. Set up an isolated environment
-Always develop within a dedicated virtual environment (via `venv`, `conda`, or `mamba`) with Python 3.12 or newer.
+
+Always develop within a dedicated virtual environment (like `venv`, `conda`, or `mamba`) with Python 3.12 or newer.
 Install the package in editable mode with development dependencies:
 
 ```bash
 pip install -e ".[test,check]"
 ```
 
-For repositories with optional dependencies (such as plotting backends in `arviz-plots` or I/O formats in `arviz-base`),
-include the relevant extras you are working with (e.g., `pip install -e ".[test,check,matplotlib,bokeh,plotly]"`).
+For repositories with optional dependencies (such as plotting backends in `arviz-plots` or I/O formats in `arviz-base`), include the relevant extras you are working with (e.g., `pip install -e ".[test, check, matplotlib, bokeh, plotly]"`).
 
 ### 2. Configure linters and code formatting
-ArviZ enforces code formatting and style checks using [pre-commit](https://pre-commit.com/) and [Ruff](https://docs.astral.sh/ruff/).
+
+ArviZ enforces code formatting and style checks using [pre-commit](https://pre-commit.com/), [Ruff](https://docs.astral.sh/ruff/) and [pylint](https://pylint.readthedocs.io/en/stable/). 
+
 Configure the git hooks to run automatically before every commit:
 
 ```bash
@@ -92,7 +93,7 @@ tox -e check
 ```
 
 ### 3. Write tests alongside your code
-- **Bug fixes**: Always write a minimal reproducing test case first that fails before your fix and passes after.
+- **Bug fixes**: Ideally, you should write a minimal reproducing test case first that fails before your fix and passes after.
 - **New features / API changes**: Add unit tests verifying both standard usage and edge cases (such as improper inputs, dimension mismatches, or missing optional dependencies).
 - Place tests in the `tests/` directory following the pytest convention, utilizing existing fixtures where applicable.
 
@@ -103,6 +104,7 @@ pytest
 ```
 
 ### 4. Build and preview documentation
+
 Whenever you modify user-facing functions, add new guides, or update docstrings, build the documentation locally to ensure there are no broken links, syntax errors, or unrendered cross-references:
 
 ```bash
@@ -112,6 +114,7 @@ tox -e docs
 You can also use `tox -e livedocs` for a live-reloading preview in your browser while editing documentation files.
 
 ### 5. Verify the package build
+
 Ensure the distribution build succeeds without errors:
 
 ```bash
@@ -134,11 +137,11 @@ For this reason, clear and complete docstrings are important,
 as they are used to generate type information for third-party tools such as type checkers and IDEs.
 
 
-## Documentation for user facing methods
+## Documentation for user-facing methods
 
 If changes are made to a method documented in {ref}`ArviZ-base API <arviz_base:api_reference>`,
 {ref}`ArviZ-stats API <arviz_stats:api_reference>`, or {ref}`ArviZ-plots API <arviz_plots:api_reference>`;
-please consider adding inline examples, See Also links,
+Please consider adding inline examples, See Also links,
 References when relevant (e.g., if it implements a published method),
 and Notes with implementation details that might be relevant to users.
 You can refer to {func}`~arviz_plots.plot_dist` and {func}`~arviz_plots.plot_forest` for good examples.
