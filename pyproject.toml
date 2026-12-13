@@ -94,3 +94,6 @@ select = [
 [tool.pytest.ini_options]
 filterwarnings = ["error"]
 testpaths = ["tests"]
+markers = [
+    "interactive: Tests for interactive plotting features; require a plotting backend such as matplotlib (see tox -e test-interactive)",
+]
