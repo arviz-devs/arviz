@@ -131,3 +131,6 @@ ArviZ is currently supported by the following institutional partners:
 
 ### Sponsors
 ArviZ currently has no Sponsors.
+
+## Google Summer of Code
+ArviZ is not participating in GSoC 2027
